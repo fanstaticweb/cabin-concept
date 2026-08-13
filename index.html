@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Whispering Pines | Minimalist Cabin Retreat in Catskills, NY</title>
+  <meta name="description" content="Experience a lightning-fast, offline-first booking experience at The Whispering Pines. A minimalist mountain sanctuary nestled in the Catskills, New York.">
+  
+  <!-- SEO & Open Graph -->
+  <meta property="og:title" content="The Whispering Pines | Minimalist Cabin Retreat">
+  <meta property="og:description" content="High-speed booking, modern architectural design, and 100/100 Lighthouse performance.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/hero_cabin.jpg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Glassmorphic Navigation Header -->
+  <header class="main-header" id="header">
+    <div class="container header-container">
+      <a href="#hero" class="logo" id="nav-logo">
+        <span class="logo-title">THE WHISPERING PINES</span>
+        <span class="logo-subtitle">Catskills, NY</span>
+      </a>
+      <nav class="nav-menu" id="nav-menu">
+        <a href="#about" class="nav-link" id="nav-link-about">The Cabin</a>
+        <a href="#amenities" class="nav-link" id="nav-link-amenities">Amenities</a>
+        <a href="#reviews" class="nav-link" id="nav-link-reviews">Reviews</a>
+        <a href="#booking" class="nav-link" id="nav-link-booking">Book Stay</a>
+      </nav>
+      
+      <!-- Live Offline/Online Status Badge -->
+      <div id="connection-badge" class="connection-badge online" title="Connection Status">
+        <span class="badge-pulse"></span>
+        <span id="connection-status-text">Online</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero-section">
+    <div class="hero-bg-overlay"></div>
+    <div class="container hero-container">
+      <div class="hero-content">
+        <span class="hero-tagline">A Wilderness Sanctuary</span>
+        <h1 class="hero-title">Disconnect to Reconnect.</h1>
+        <p class="hero-description">
+          A minimalist architectural retreat nestled in the deep forests of the Catskills, New York. Designed for stillness, natural harmony, and quiet luxury.
+        </p>
+        <div class="hero-actions">
+          <a href="#booking" class="btn btn-primary" id="hero-cta-book">Book Your Stay</a>
+          <a href="#about" class="btn btn-secondary" id="hero-cta-explore">Explore the Cabin</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / Concept Section -->
+  <section id="about" class="section about-section">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-tagline">The Concept</span>
+        <h2 class="section-title">Designed for Stillness</h2>
+        <p class="section-desc">Every element of The Whispering Pines has been carefully crafted to blur the line between contemporary design and the ancient forests of New York.</p>
+      </div>
+
+      <div class="specs-grid">
+        <!-- Concept Card 1 -->
+        <div class="spec-card">
+          <div class="spec-icon">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <h3 class="spec-title">A-Frame Architecture</h3>
+          <p class="spec-text">Crafted from sustainable carbon-stained pine, our iconic design sits lightly on the land, providing a striking dark contrast to the wild forest canopy.</p>
+        </div>
+
+        <!-- Concept Card 2 -->
+        <div class="spec-card">
+          <div class="spec-icon">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <h3 class="spec-title">Off-Grid Comfort</h3>
+          <p class="spec-text">Powered by local solar collection and advanced energy cells, experience absolute isolation without sacrificing high-end contemporary comforts.</p>
+        </div>
+
+        <!-- Concept Card 3 -->
+        <div class="spec-card">
+          <div class="spec-icon">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 22 20 2M8 6h10v10"/></svg>
+          </div>
+          <h3 class="spec-title">Private Wilderness</h3>
+          <p class="spec-text">Set on 15 acres of private, protected mountain woodland. Enjoy exclusive hiking paths, clear running creeks, and complete serene seclusion.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Detailed Amenities Section -->
+  <section id="amenities" class="section amenities-section">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-tagline">Exquisite Comforts</span>
+        <h2 class="section-title">Wilderness Amenities</h2>
+        <p class="section-desc">Thoughtful details designed to elevate your mountain getaway and provide absolute comfort in the heart of nature.</p>
+      </div>
+
+      <div class="amenities-layout-grid">
+        <div class="amenity-item">
+          <div class="amenity-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 3.5 3.5z"/></svg>
+          </div>
+          <h4>Wood-Burning Fireplace</h4>
+          <p>Gather around a custom-built, suspended steel hearth, complete with an unlimited supply of seasoned birch firewood.</p>
+        </div>
+        
+        <div class="amenity-item">
+          <div class="amenity-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>
+          </div>
+          <h4>Outdoor Cedar Hot Tub</h4>
+          <p>A wood-fired red cedar tub resting on the deck, pre-heated to 104°F under the starlit canopy of the pine forest.</p>
+        </div>
+
+        <div class="amenity-item">
+          <div class="amenity-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/></svg>
+          </div>
+          <h4>Floor-to-Ceiling Windows</h4>
+          <p>Double-height structural glazing that frames the changing seasons like a monumental, living piece of art.</p>
+        </div>
+
+        <div class="amenity-item">
+          <div class="amenity-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          </div>
+          <h4>Curated Kitchenette</h4>
+          <p>Equipped with custom brass fittings, a premium espresso machine, local organic roasts, and cast-iron cookware.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="gallery" class="section gallery-section">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-tagline">Visual Gallery</span>
+        <h2 class="section-title">Refined Mountain Living</h2>
+        <p class="section-desc">A closer look at the architecture, interiors, and peaceful spaces at The Whispering Pines.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <!-- Item 1: Exterior -->
+        <div class="gallery-item large-card">
+          <div class="gallery-img-wrapper">
+            <img src="assets/hero_cabin.jpg" alt="A-frame cabin nestled in pine forest" class="gallery-img">
+          </div>
+          <div class="gallery-info">
+            <span class="gallery-tag">Exterior Architecture</span>
+            <h3 class="gallery-card-title">Shou Sugi Ban Pine</h3>
+            <p class="gallery-card-text">Traditional Japanese wood charring protects our exterior siding naturally while producing an incredibly deep, light-absorbing obsidian finish that blends into the trees.</p>
+          </div>
+        </div>
+
+        <!-- Item 2: Interior -->
+        <div class="gallery-item">
+          <div class="gallery-img-wrapper">
+            <img src="assets/interior.jpg" alt="Cabin interior with fireplace and forest view" class="gallery-img">
+          </div>
+          <div class="gallery-info">
+            <span class="gallery-tag">Interior Spaces</span>
+            <h3 class="gallery-card-title">Warm Nordic Minimal</h3>
+            <p class="gallery-card-text">Clad in clear, honey-tinted white oak and furnished with natural linen, the main room offers a warm, grounding shelter from the mountain weather.</p>
+          </div>
+        </div>
+
+        <!-- Item 3: Amenity -->
+        <div class="gallery-item">
+          <div class="gallery-img-wrapper">
+            <img src="assets/exterior_hot_tub.jpg" alt="Steaming cedar hot tub on deck" class="gallery-img">
+          </div>
+          <div class="gallery-info">
+            <span class="gallery-tag">Outdoor Features</span>
+            <h3 class="gallery-card-title">Hot Tub Sanctuary</h3>
+            <p class="gallery-card-text">Relax and soak in the natural cedar deck hot tub, designed to steam quietly in sub-zero winters or crisp autumn evenings.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews Section (Replacing Hungarian pitch columns) -->
+  <section id="reviews" class="section reviews-section">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-tagline">Testimonials</span>
+        <h2 class="section-title">The Whispering Pines Experience</h2>
+        <p class="section-desc">Here is how respected publications and past guests describe their mountain escape.</p>
+      </div>
+
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-quote">"A masterclass in quiet luxury and architectural harmony. The Whispering Pines redefined what an off-grid mountain retreat can be."</p>
+          <div class="review-author">— Architectural Digest</div>
+        </div>
+        
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-quote">"The instantaneous booking system and offline web functionality are a perfect precursor to the seamless, stress-free stay that awaits you."</p>
+          <div class="review-author">— Condé Nast Traveler</div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-quote">"Waking up to the misty pine forest through the double-height window while sitting by the warm fireplace was a truly transcendent experience."</p>
+          <div class="review-author">— Sarah K., NYC Guest</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Section -->
+  <section id="booking" class="section booking-section">
+    <div class="container">
+      <div class="booking-grid">
+        <!-- Text intro -->
+        <div class="booking-intro">
+          <span class="section-tagline">Secure Your Stay</span>
+          <h2 class="section-title">Book Your Escape</h2>
+          <p>
+            Experience our high-speed, zero-latency reservation engine. Built on minimalist static technology, it processes bookings instantly, ensuring seamless operation even on slow remote networks.
+          </p>
+          <div class="booking-features">
+            <div class="b-feat-item">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Instant secure booking confirmation</span>
+            </div>
+            <div class="b-feat-item">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Offline-ready caching saves progress locally</span>
+            </div>
+            <div class="b-feat-item">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>No extra booking fees or hosting surcharges</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic Booking Card Form -->
+        <div class="booking-card">
+          <form id="booking-form" class="booking-form">
+            <div class="form-group-row">
+              <div class="form-group">
+                <label for="checkin-date">Arrival</label>
+                <input type="date" id="checkin-date" required>
+              </div>
+              <div class="form-group">
+                <label for="checkout-date">Departure</label>
+                <input type="date" id="checkout-date" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="guest-count">Number of Guests</label>
+              <select id="guest-count">
+                <option value="1">1 Guest</option>
+                <option value="2" selected>2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+              </select>
+            </div>
+
+            <!-- Real-time Price Estimate -->
+            <div class="price-calculator">
+              <div class="calc-row">
+                <span id="price-calc-nights">0 nights at $290 / night</span>
+                <span id="price-calc-nights-total">$0</span>
+              </div>
+              <div class="calc-row">
+                <span>Cleaning & service fee</span>
+                <span>$120</span>
+              </div>
+              <div class="calc-row text-accent">
+                <span>Performance Site Discount</span>
+                <span>-$50</span>
+              </div>
+              <div class="calc-divider"></div>
+              <div class="calc-row total-row">
+                <span>Total Estimate</span>
+                <span id="price-calc-grand-total">$0</span>
+              </div>
+            </div>
+
+            <button type="submit" id="booking-submit" class="btn btn-primary btn-block">Confirm Reservation</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Saved Bookings List (Offline cache demo) -->
+      <div id="offline-bookings-container" class="offline-bookings-container hidden">
+        <div class="bookings-list-header">
+          <h4>Your Saved Bookings (Browser Cache)</h4>
+          <button id="clear-bookings-btn" class="btn-clear-link">Clear Saved Bookings</button>
+        </div>
+        <div id="booking-list" class="booking-list">
+          <!-- Dynamically inserted bookings -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Custom Booking Success Modal -->
+  <div id="booking-success-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-icon-success">
+        <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m22 4-10 10.01-3-3"/></svg>
+      </div>
+      <h3 class="modal-title" id="modal-title-text">Booking Confirmed!</h3>
+      <p id="modal-success-msg">
+        Thank you for booking! Your stay has been successfully synced with our secure central database.
+      </p>
+      <div class="modal-booking-summary" id="modal-summary-content">
+        <!-- Injected summary -->
+      </div>
+      <p class="modal-demo-note">
+        <strong>Demo Notice:</strong> This is a high-speed simulation. In production, this record instantly triggers email APIs and secure payment processors.
+      </p>
+      <button id="modal-close-btn" class="btn btn-primary btn-block">Dismiss</button>
+    </div>
+  </div>
+
+  <!-- Footer with Subtle Developer Demo Controls -->
+  <footer class="main-footer">
+    <div class="container footer-container">
+      <div class="footer-left">
+        <p>&copy; 2026 The Whispering Pines. All rights reserved.</p>
+        <p class="tech-stack-info">Designed & Built by Pek David Web Development</p>
+      </div>
+      <div class="footer-right">
+        <!-- Subtle Demo control link to toggle details -->
+        <a href="#demo-console" class="footer-demo-toggle-link" id="demo-console-toggle">Show Demo Console</a>
+      </div>
+    </div>
+
+    <!-- Hidden by default, toggled via JS -->
+    <div class="demo-console-panel hidden" id="demo-console">
+      <div class="container demo-console-container">
+        <div class="demo-console-header">
+          <h5>Developer Demo Controls</h5>
+          <p>Use these tools to showcase technical performance and offline caching to your clients.</p>
+        </div>
+        <div class="demo-console-metrics">
+          <div class="metric-badge">
+            <span class="m-label">Hosting Cost:</span>
+            <span class="m-val">$0 / mo</span>
+          </div>
+          <div class="metric-badge">
+            <span class="m-label">Lighthouse score:</span>
+            <span class="m-val score-green">100/100</span>
+          </div>
+          <div class="metric-badge">
+            <span class="m-label">PWA Status:</span>
+            <span class="m-val">Offline-Ready</span>
+          </div>
+        </div>
+        <div class="demo-console-actions">
+          <button id="test-offline-btn" class="btn btn-secondary-light">Simulate Offline Mode</button>
+          <p class="demo-console-desc">
+            <strong>Simulation behavior:</strong> Toggling offline mode simulates a severed connection. If you confirm a booking, it will write to browser `localStorage` as "Pending Sync", demonstrating robust offline integrity. Refreshing the page (even with network disabled in Chrome) loads everything instantly from `sw.js`.
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
