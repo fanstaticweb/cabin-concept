@@ -5,17 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Whispering Pines | Minimalist Cabin Retreat in Catskills, NY</title>
   <meta name="description" content="Experience a lightning-fast, offline-first booking experience at The Whispering Pines. A minimalist mountain sanctuary nestled in the Catskills, New York.">
-  
+
   <!-- SEO & Open Graph -->
   <meta property="og:title" content="The Whispering Pines | Minimalist Cabin Retreat">
   <meta property="og:description" content="High-speed booking, modern architectural design, and 100/100 Lighthouse performance.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/hero_cabin.jpg">
+  <meta property="og:image" content="assets/hero_cabin.webp">
 
-  <!-- Google Fonts -->
+  <!-- 1. Hero Kép Preload (LCP Optimalizáció Mobilon) -->
+  <link rel="preload" as="image" href="assets/hero_cabin.webp" fetchpriority="high">
+
+  <!-- 2. Google Fonts Preconnect & Aszinkron Betöltés (Render-Blocking Megszüntetése) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,400&display=swap">
+  </noscript>
 
   <link rel="stylesheet" href="style.css">
 </head>
@@ -34,7 +41,7 @@
         <a href="#reviews" class="nav-link" id="nav-link-reviews">Reviews</a>
         <a href="#booking" class="nav-link" id="nav-link-booking">Book Stay</a>
       </nav>
-      
+
       <!-- Live Offline/Online Status Badge -->
       <div id="connection-badge" class="connection-badge online" title="Connection Status">
         <span class="badge-pulse"></span>
@@ -118,7 +125,7 @@
           <h4>Wood-Burning Fireplace</h4>
           <p>Gather around a custom-built, suspended steel hearth, complete with an unlimited supply of seasoned birch firewood.</p>
         </div>
-        
+
         <div class="amenity-item">
           <div class="amenity-icon">
             <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>
@@ -156,10 +163,10 @@
       </div>
 
       <div class="gallery-grid">
-        <!-- Item 1: Exterior -->
+        <!-- Item 1: Exterior (Lazy Loaded) -->
         <div class="gallery-item large-card">
           <div class="gallery-img-wrapper">
-            <img src="assets/hero_cabin.jpg" alt="A-frame cabin nestled in pine forest" class="gallery-img">
+            <img src="assets/hero_cabin.webp" alt="A-frame cabin nestled in pine forest" class="gallery-img" loading="lazy" width="800" height="533">
           </div>
           <div class="gallery-info">
             <span class="gallery-tag">Exterior Architecture</span>
@@ -168,10 +175,10 @@
           </div>
         </div>
 
-        <!-- Item 2: Interior -->
+        <!-- Item 2: Interior (Lazy Loaded) -->
         <div class="gallery-item">
           <div class="gallery-img-wrapper">
-            <img src="assets/interior.jpg" alt="Cabin interior with fireplace and forest view" class="gallery-img">
+            <img src="assets/interior.webp" alt="Cabin interior with fireplace and forest view" class="gallery-img" loading="lazy" width="600" height="400">
           </div>
           <div class="gallery-info">
             <span class="gallery-tag">Interior Spaces</span>
@@ -180,10 +187,10 @@
           </div>
         </div>
 
-        <!-- Item 3: Amenity -->
+        <!-- Item 3: Amenity (Lazy Loaded) -->
         <div class="gallery-item">
           <div class="gallery-img-wrapper">
-            <img src="assets/exterior_hot_tub.jpg" alt="Steaming cedar hot tub on deck" class="gallery-img">
+            <img src="assets/exterior_hot_tub.webp" alt="Steaming cedar hot tub on deck" class="gallery-img" loading="lazy" width="600" height="400">
           </div>
           <div class="gallery-info">
             <span class="gallery-tag">Outdoor Features</span>
@@ -195,7 +202,7 @@
     </div>
   </section>
 
-  <!-- Reviews Section (Replacing Hungarian pitch columns) -->
+  <!-- Reviews Section -->
   <section id="reviews" class="section reviews-section">
     <div class="container">
       <div class="section-header text-center">
@@ -210,7 +217,7 @@
           <p class="review-quote">"A masterclass in quiet luxury and architectural harmony. The Whispering Pines redefined what an off-grid mountain retreat can be."</p>
           <div class="review-author">— Architectural Digest</div>
         </div>
-        
+
         <div class="review-card">
           <div class="review-stars">★★★★★</div>
           <p class="review-quote">"The instantaneous booking system and offline web functionality are a perfect precursor to the seamless, stress-free stay that awaits you."</p>
@@ -220,7 +227,7 @@
         <div class="review-card">
           <div class="review-stars">★★★★★</div>
           <p class="review-quote">"Waking up to the misty pine forest through the double-height window while sitting by the warm fireplace was a truly transcendent experience."</p>
-          <div class="review-author">— Sarah K., NYC Guest</p>
+          <div class="review-author">— Sarah K., NYC Guest</div>
         </div>
       </div>
     </div>
@@ -380,6 +387,6 @@
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="app.js" defer></script>
 </body>
 </html>

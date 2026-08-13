@@ -9,27 +9,27 @@ document.addEventListener('DOMContentLoaded', () => {
   const header = document.getElementById('header');
   const connectionBadge = document.getElementById('connection-badge');
   const connectionStatusText = document.getElementById('connection-status-text');
-  
+
   // Demo Drawer Elements
   const demoConsoleToggle = document.getElementById('demo-console-toggle');
   const demoConsole = document.getElementById('demo-console');
   const testOfflineBtn = document.getElementById('test-offline-btn');
-  
+
   // Booking Form & Price Calculator
   const bookingForm = document.getElementById('booking-form');
   const checkinInput = document.getElementById('checkin-date');
   const checkoutInput = document.getElementById('checkout-date');
   const guestSelect = document.getElementById('guest-count');
-  
+
   const priceNightsLabel = document.getElementById('price-calc-nights');
   const priceNightsTotal = document.getElementById('price-calc-nights-total');
   const priceGrandTotal = document.getElementById('price-calc-grand-total');
-  
+
   // Bookings List
   const offlineBookingsContainer = document.getElementById('offline-bookings-container');
   const bookingList = document.getElementById('booking-list');
   const clearBookingsBtn = document.getElementById('clear-bookings-btn');
-  
+
   // Modal
   const successModal = document.getElementById('booking-success-modal');
   const modalCloseBtn = document.getElementById('modal-close-btn');
@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let isSimulatingOffline = false;
 
   // ==========================================
-  // 1. Header Scroll Animation
+  // 1. Header Scroll Animation (Passive Listener for Mobile Scroll Perf)
   // ==========================================
   const handleScroll = () => {
     if (window.scrollY > 50) {
@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
       header.classList.remove('scrolled');
     }
   };
-  window.addEventListener('scroll', handleScroll);
+  window.addEventListener('scroll', handleScroll, { passive: true });
   handleScroll(); // Initial check
 
   // ==========================================
@@ -73,8 +73,8 @@ document.addEventListener('DOMContentLoaded', () => {
   demoConsoleToggle.addEventListener('click', (e) => {
     e.preventDefault();
     demoConsole.classList.toggle('hidden');
-    demoConsoleToggle.textContent = demoConsole.classList.contains('hidden') 
-      ? 'Show Demo Console' 
+    demoConsoleToggle.textContent = demoConsole.classList.contains('hidden')
+      ? 'Show Demo Console'
       : 'Hide Demo Console';
   });
 
@@ -83,7 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================
   const updateConnectionStatus = () => {
     const isOnline = navigator.onLine && !isSimulatingOffline;
-    
+
     if (isOnline) {
       connectionBadge.className = 'connection-badge online';
       connectionStatusText.textContent = 'Online';
@@ -103,12 +103,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   window.addEventListener('online', updateConnectionStatus);
   window.addEventListener('offline', updateConnectionStatus);
-  
+
   // Offline Simulation Action
   testOfflineBtn.addEventListener('click', () => {
     isSimulatingOffline = !isSimulatingOffline;
     updateConnectionStatus();
-    
+
     if (isSimulatingOffline) {
       alert('Offline Simulation Active!\nThe browser now acts as if it is disconnected from the network. Static styles, layouts, and generated images will serve instantly from the Service Worker cache. Make a reservation to test the local caching queue!');
     } else {
@@ -124,9 +124,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================
   const today = new Date();
   const formatIsoDate = (date) => date.toISOString().split('T')[0];
-  
+
   checkinInput.min = formatIsoDate(today);
-  
+
   const tomorrow = new Date(today);
   tomorrow.setDate(tomorrow.getDate() + 1);
   checkoutInput.min = formatIsoDate(tomorrow);
@@ -138,7 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const minCheckout = new Date(checkinDate);
       minCheckout.setDate(minCheckout.getDate() + 1);
       checkoutInput.min = formatIsoDate(minCheckout);
-      
+
       // Reset checkout if invalid
       if (new Date(checkoutInput.value) <= checkinDate) {
         checkoutInput.value = formatIsoDate(minCheckout);
@@ -162,10 +162,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const timeDiff = checkoutDate.getTime() - checkinDate.getTime();
     const nights = Math.ceil(timeDiff / (1000 * 3600 * 24));
-    
+
     const totalNightsPrice = nights * NIGHTLY_RATE;
     const finalPrice = totalNightsPrice + CLEANING_FEE - SPECIAL_DISCOUNT;
-    
+
     // Update Pricing Labels
     priceNightsLabel.textContent = `${nights} night${nights > 1 ? 's' : ''} at $${NIGHTLY_RATE} / night`;
     priceNightsTotal.textContent = `$${totalNightsPrice.toLocaleString('en-US')}`;
@@ -191,7 +191,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const renderBookingsList = () => {
     const bookings = getBookingsFromStorage();
-    
+
     if (bookings.length === 0) {
       offlineBookingsContainer.classList.add('hidden');
       return;
@@ -203,9 +203,9 @@ document.addEventListener('DOMContentLoaded', () => {
     bookings.forEach((booking) => {
       const card = document.createElement('div');
       card.className = 'booking-item-card';
-      
+
       const isOfflineSaved = booking.status === 'offline';
-      const statusBadge = isOfflineSaved 
+      const statusBadge = isOfflineSaved
         ? `<span class="b-item-offline-tag">Pending Sync (Cached)</span>`
         : `<span class="b-item-offline-tag" style="background-color:rgba(59, 178, 115, 0.1);color:var(--success)">Confirmed & Synced</span>`;
 
@@ -238,7 +238,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const checkout = checkoutInput.value;
     const guests = guestSelect.value;
     const isOnline = navigator.onLine && !isSimulatingOffline;
-    
+
     // Generate simulated confirmation ID
     const bookingId = 'WP-' + Math.floor(100000 + Math.random() * 900000);
     const newBooking = {
@@ -259,11 +259,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Trigger Success UI (Modal)
     showSuccessModal(newBooking, isOnline);
-    
+
     // Reset Form
     bookingForm.reset();
     calculatePrice();
-    
+
     // Render list
     renderBookingsList();
   });
@@ -280,7 +280,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const closeModal = () => {
     successModal.classList.add('hidden');
   };
-  
+
   modalCloseBtn.addEventListener('click', closeModal);
   successModal.addEventListener('click', (e) => {
     if (e.target === successModal) closeModal();
